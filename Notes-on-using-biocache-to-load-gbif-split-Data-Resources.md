@@ -18,10 +18,11 @@ NOTE: AT this point, I asked the ALA group for help:
 
 Records before: 4,121,082
 
-> cd /srv/vtatlasoflife.org/www/gbif-split
-> mkdir biocache_skip_load_all
-> find . -size +400k -exec mv -t biocache_skip_load_all/ {} +
-> sudo biocache load all -fl
-> sudo biocache process-local-node
-> sudo biocache index-local-node
+`cd /srv/vtatlasoflife.org/www/gbif-split`
+`mkdir biocache_skip_load_all`
+`find . -size +400k -exec mv -t biocache_skip_load_all/ {} +`
+`sudo biocache load all -fl`
+`sudo biocache process-local-node`
+`sudo biocache index-local-node`
 
+Records after: 
