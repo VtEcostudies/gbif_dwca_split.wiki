@@ -13,16 +13,16 @@ NOTE: AT this point, I asked the ALA group for help:
 - https://atlaslivingaustralia.slack.com/archives/CCTFGEU1G/p1568041110102700
 
 4. Then I tried again, this time using eg. biocache load dr43 -fl. When I did that, a call to biocache index -dr dr43 had errors - solr fields missing and added on the fly which caused errors. This happened a few times, but each time I re-ran the index it added new fields. Eventually the index succeeded, and the records were added to solr.
-5. Based upon that success, I did the same thing with the very large DR92, the eBird dataset. This worked as well.
-6. Now, however, I wanted to re-add all the rest. How to do that without re-add DR92? See below.
+5. Based upon that success, I did the same thing with the large DR92, the eBird dataset. This worked as well.
+6. Now, however, I wanted to re-add all the rest. How to do that without re-adding DR92? See below.
 
 Records before: 4,121,082
 
-cd /srv/vtatlasoflife.org/www/gbif-split
-mkdir biocache_skip_load_all
-find . -size +400k -exec mv -t biocache_skip_load_all/ {} +
-sudo biocache load all -fl
-sudo biocache process-local-node
-sudo biocache index-local-node
+* `cd /srv/vtatlasoflife.org/www/gbif-split`
+* `mkdir biocache_skip_load_all`
+* `find . -size +400k -exec mv -t biocache_skip_load_all/ {} +`
+* `sudo biocache load all -fl`
+* `sudo biocache process-local-node`
+* `sudo biocache index-local-node`
 
 Records after: 
