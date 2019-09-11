@@ -25,4 +25,6 @@ Records before: 4,121,082
 * `sudo biocache process-local-node`
 * `sudo biocache index-local-node`
 
-Records after: 
+Records after: 4,121,082
+
+So that didn't work. I wonder if there's something different about index-local-node?
