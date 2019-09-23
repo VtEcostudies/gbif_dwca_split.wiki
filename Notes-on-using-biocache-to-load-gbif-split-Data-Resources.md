@@ -5,7 +5,7 @@ Initially, I did a complete test on 4 DRs. When that worked, I added the remaini
 However, the success with the first 4 did not translate to the 367. Several things went wrong:
 
 1. My Zip utility didn't work properly to zip large DwCA archives. The asynchronous process loop caused ongoing zip jobs to squash earlier jobs. This created corrupted DwCA files. This wasn't readily obvious because I used biocache load all. I didn't notice that some files didn't load. I fixed the Zip utility by making it synchronous (the loop finishes zipping archive 1 before it starts archive 2.).
-2. I re-ran biocache load all, which seemed to succeed. Then I processed all and indexed all, which reported completing about 4.25M records. However an occurrence search https://biocache-ws.vtatlasoflife.org/occurrences/search?pageSize=0 showed just 155K records.
+2. I re-ran biocache load all, which seemed to succeed. Then I did process-local-node and index-local-node, which reported completing about 4.25M records. However an occurrence search https://biocache-ws.vtatlasoflife.org/occurrences/search?pageSize=0 showed just 155K records.
 3. I tried sampling, processing and indexing individual DRs, and a lot more. Nothing worked.
 
 NOTE: AT this point, I asked the ALA group for help: 
